@@ -25,30 +25,18 @@ sudo apt-get install -y ${PKGS}
 
 
 ######################################################################
-# Install (or build) pru gcc
-######################################################################
-
-echo -e "\n\n=============== Install embedded pru gcc\n\n"
-PRU_FILE=${CACHE_DIR}/gnupru.tar.gz
-PRU_DIR=${BUILD_DIR}/pru-gcc
-
-if [ ! -f ${PRU_FILE} ]; then
-    cd ${BUILD_DIR}
-    git config --global user.email "you@example.com"
-    git config --global user.name "Your Name"
-    git clone https://github.com/dinuxbg/gnupru -b 2024.05 --depth 1
-    cd gnupru
-    export PREFIX=${PRU_DIR}
-    ./download-and-prepare.sh 2>&1 | pv -nli 30 > ${BUILD_DIR}/gnupru-build.log
-    ./build.sh 2>&1 | pv -nli 30 >> ${BUILD_DIR}/gnupru-build.log
-    cd ${BUILD_DIR}
-    tar cfz ${PRU_FILE} pru-gcc/
-else
-    cd ${BUILD_DIR}
-    tar xfz ${PRU_FILE}
+# Use the upstream GNU PRU toolchain with a verified target compiler.
+pru="$CACHE_DIR/pru-elf-2024.05.amd64.tar.xz"
+if [ ! -f "$pru" ]; then
+    curl -fsSL --retry 3 --connect-timeout 15 \
+        'https://github.com/dinuxbg/gnupru/releases/download/2024.05/pru-elf-2024.05.amd64.tar.xz' \
+        -o "$pru"
 fi
+echo "019375e916399d1f527bd9b3f145e25ff8c8dc822441c0c1c83436773b3c033f  $pru" | sha256sum -c -
+mkdir -p "$BUILD_DIR/pru-gcc"
+tar -xJf "$pru" --strip-components=1 -C "$BUILD_DIR/pru-gcc"
+test -x "$BUILD_DIR/pru-gcc/bin/pru-gcc"
 
-######################################################################
 # Use the complete OpenRISC toolchain, including target libc headers.
 archive="$CACHE_DIR/or1k-elf-12.0.1-20220210-20220304.tar.xz"
 if [ ! -f "$archive" ]; then

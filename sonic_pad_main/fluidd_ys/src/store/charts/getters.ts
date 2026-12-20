@@ -114,7 +114,7 @@ export const getters: GetterTree<ChartState, RootState> = {
       },
       xAxis: {
         type: 'time',
-        boundaryGap: false,
+        boundaryGap: [0, 0],
         min: (value: any) => {
           return value.max - (600 * 1000)
         },

@@ -213,7 +213,7 @@ export default class ThermalChart extends Mixins(BrowserMixin) {
       },
       xAxis: {
         type: 'time',
-        boundaryGap: false,
+        boundaryGap: [0, 0],
         max: 'dataMax',
         min: (value: any) => {
           const temperature_store_size: number = this.$store.getters['charts/getChartRetention']

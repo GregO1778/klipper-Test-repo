@@ -792,7 +792,7 @@ export default class FileSystem extends Mixins(StateMixin, FilesMixin, ServicesM
       if (viewOnly) {
         // Open the file preview dialog.
         const type = response.headers['content-type']
-        const blob = new Blob([response.data], { type })
+        const blob = new Blob([response.data], { type: typeof type === 'string' ? type : '' })
         this.filePreviewState = {
           open: true,
           file,

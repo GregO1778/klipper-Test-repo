@@ -140,7 +140,7 @@ export default class DiagnosticsCard extends Mixins(BrowserMixin) {
       },
       xAxis: {
         type: 'time',
-        boundaryGap: false,
+        boundaryGap: [0, 0],
         max: 'dataMax',
         min: (value: any) => {
           const retention: number = this.$store.getters['charts/getChartRetention']

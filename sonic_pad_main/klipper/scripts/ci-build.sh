@@ -54,7 +54,15 @@ for TARGET in test/configs/*.config ; do
     unset CC
     cp ${TARGET} .config
     make olddefconfig
-    make V=1
+    if ! make -f Makefile -f - V=1 <<'RULES'
+CFLAGS_klipper.elf += -Wl,-Map,out/firmware.map
+RULES
+    then
+        if [ -f out/firmware.map ]; then
+            sed -n '/^\.data /,/^\.bss /p' out/firmware.map
+        fi
+        exit 1
+    fi
     size out/*.elf
     finish_test mcu_compile "$TARGET"
     cp out/klipper.dict ${DICTDIR}/$(basename ${TARGET} .config).dict

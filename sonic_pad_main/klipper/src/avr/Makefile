@@ -9,7 +9,7 @@ CFLAGS += -mmcu=$(CONFIG_MCU)
 ifeq ($(CONFIG_HAVE_LIMITED_CODE_SIZE),y)
 # Let avr-gcc fold the generated command lookups before allocating SRAM.
 CFLAGS := $(filter-out -flto=auto -fno-use-linker-plugin,$(CFLAGS))
-CFLAGS += -Os -flto -fuse-linker-plugin
+CFLAGS += -Os -flto -ffat-lto-objects -fuse-linker-plugin
 endif
 
 # Add avr source files

@@ -1,0 +1,47 @@
+name: Printer web clients
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [fluidd_ys, mainsail_ys]
+    defaults:
+      run:
+        working-directory: sonic_pad_main/${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: sonic_pad_main/${{ matrix.app }}/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: node ../check_client_deps.cjs
+      - if: matrix.app == 'fluidd_ys'
+        run: npm run test:unit -- --run
+      - run: npm run build
+        env:
+          NODE_OPTIONS: --max-old-space-size=5120
+      - if: matrix.app == 'mainsail_ys'
+        run: npm test
+  docs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+          working-directory: sonic_pad_main/fluidd_ys/docs
+      - run: bundle exec jekyll build --trace
+        working-directory: sonic_pad_main/fluidd_ys/docs

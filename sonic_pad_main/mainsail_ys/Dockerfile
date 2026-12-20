@@ -1,12 +1,13 @@
 #
 # Builder stage, builds the application in node
 #
-FROM --platform=$BUILDPLATFORM node:20-alpine as builder
+FROM --platform=$BUILDPLATFORM node:22-alpine as builder
 
 RUN apk add zip
 
 WORKDIR /app
 COPY package*.json /app/
+COPY vendor/ /app/vendor/
 
 RUN npm ci
 

@@ -4,7 +4,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 import Components from 'unplugin-vue-components/vite'
 import { VuetifyResolver } from 'unplugin-vue-components/resolvers'
 import path from 'path'
-import content from '@originjs/vite-plugin-content'
+import yaml from '@rollup/plugin-yaml'
 import monacoEditorEsmPlugin from 'vite-plugin-monaco-editor-esm'
 import checker from 'vite-plugin-checker'
 import version from './vite.config.inject-version'
@@ -90,7 +90,7 @@ export default defineConfig({
     }),
     vue(),
     version(),
-    content(),
+    yaml(),
     monacoEditorEsmPlugin({
       languageWorkers: ['editorWorkerService', 'json', 'css']
     }),

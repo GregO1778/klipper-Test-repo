@@ -1,4 +1,4 @@
-import { createVuePlugin as vue } from 'vite-plugin-vue2'
+import vue from '@vitejs/plugin-vue2'
 import loadVersion from 'vite-plugin-package-version'
 import { defineConfig } from 'vite'
 

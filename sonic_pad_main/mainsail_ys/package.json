@@ -52,7 +52,7 @@
         "resize-observer-polyfill": "^1.5.1",
         "semver": "^7.5.2",
         "typed_janus_js": "^1.0.14",
-        "uuid": "^9.0.0",
+        "uuid": "^11.1.1",
         "vue": "^2.7.10",
         "vue-class-component": "^7.2.6",
         "vue-echarts": "^6.0.2",
@@ -78,7 +78,6 @@
         "@types/node": "^20.0.0",
         "@types/overlayscrollbars": "^1.12.1",
         "@types/semver": "^7.3.8",
-        "@types/uuid": "^9.0.0",
         "@typescript-eslint/eslint-plugin": "^6.0.0",
         "@typescript-eslint/parser": "^6.0.0",
         "@vue/eslint-config-typescript": "^12.0.0",
@@ -96,16 +95,16 @@
         "start-server-and-test": "^2.0.5",
         "typescript": "^4.5.5",
         "unplugin-vue-components": "^0.22.12",
-        "vite": "^4.5.5",
-        "vite-plugin-checker": "^0.6.0",
+        "vite": "^6.4.6",
+        "vite-plugin-checker": "^0.9.3",
         "vite-plugin-package-version": "^1.0.2",
-        "vite-plugin-pwa": "^0.16.4",
-        "vite-plugin-vue2": "^2.0.1",
+        "vite-plugin-pwa": "^0.21.2",
         "vue-debounce-decorator": "^1.0.1",
         "vue-i18n-extract": "^2.0.7",
         "vue-router": "^3.5.2",
         "vue-template-compiler": "^2.6.14",
-        "workbox-core": "^7.0.0"
+        "workbox-core": "^7.0.0",
+        "@vitejs/plugin-vue2": "^2.3.3"
     },
     "postcss": {
         "plugins": {
@@ -123,6 +122,6 @@
         "last 2 edge major versions"
     ],
     "engines": {
-        "node": "^18 || ^20"
+        "node": "^20.19 || ^22.12"
     }
 }

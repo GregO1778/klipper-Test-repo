@@ -8,7 +8,7 @@ set -eu
 MAIN_DIR=${PWD}
 BUILD_DIR=${PWD}/ci_build
 export PATH=${BUILD_DIR}/pru-gcc/bin:${PATH}
-export PATH=${BUILD_DIR}/or1k-linux-musl-cross/bin:${PATH}
+export AR100_CROSS_PREFIX=or1k-elf-
 PYTHON=${BUILD_DIR}/python-env/bin/python
 
 

@@ -76,6 +76,10 @@ export default defineConfig({
     ],
 
     css: {
+        preprocessorOptions: {
+            sass: { api: 'legacy' },
+            scss: { api: 'legacy' },
+        },
         postcss: {
             plugins: [require('postcss-nesting')()],
         },

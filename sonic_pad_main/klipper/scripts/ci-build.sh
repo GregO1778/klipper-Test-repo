@@ -44,6 +44,11 @@ finish_test check_whitespace "Check whitespace"
 # Run compile tests for several different MCU types
 ######################################################################
 
+start_test klippy "Test klippy import (Python3)"
+$PYTHON klippy/klippy.py --import-test
+finish_test klippy "Test klippy import (Python3)"
+
+
 DICTDIR=${BUILD_DIR}/dict
 mkdir -p ${DICTDIR}
 
@@ -72,11 +77,6 @@ done
 ######################################################################
 # Verify klippy host software
 ######################################################################
-
-start_test klippy "Test klippy import (Python3)"
-$PYTHON klippy/klippy.py --import-test
-finish_test klippy "Test klippy import (Python3)"
-
 
 start_test klippy "Test invoke klippy (Python3)"
 $PYTHON scripts/test_klippy.py -d ${DICTDIR} test/klippy/*.test

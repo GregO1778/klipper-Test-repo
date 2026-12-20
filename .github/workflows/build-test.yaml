@@ -5,21 +5,31 @@
 name: Build test
 on: [push, pull_request]
 
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: sonic_pad_main/klipper
+
 jobs:
   build:
     #runs-on: ubuntu-18.04
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v6
 
     - name: Setup cache
-      uses: actions/cache@v2
+      uses: actions/cache@v5
       with:
-        path: ci_cache
-        key: ${{ runner.os }}-build-${{ hashFiles('scripts/ci-install.sh') }}
+        path: sonic_pad_main/klipper/ci_cache
+        key: ${{ runner.os }}-build-${{ hashFiles('sonic_pad_main/klipper/scripts/ci-install.sh') }}
 
     #- name: edit permissions
         #run: chmod -R 777 ./*
+
+    - name: Restore executable scripts
+      run: chmod +x scripts/*.sh scripts/*.py
 
     - name: Prepare tests
       run: /bin/bash ./scripts/ci-install.sh
@@ -28,10 +38,10 @@ jobs:
       run: /bin/bash ./scripts/ci-build.sh 2>&1
 
     - name: Upload micro-controller data dictionaries
-      uses: actions/upload-artifact@v2
+      uses: actions/upload-artifact@v6
       with:
         name: data-dict
-        path: ci_build/dict
+        path: sonic_pad_main/klipper/ci_build/dict
 
     #- name: Prod
       #run: /bin/bash ./scripts/ci-prod_build.sh 2>&1

@@ -6,6 +6,9 @@ CROSS_PREFIX=avr-
 dirs-y += src/avr src/generic
 
 CFLAGS += -mmcu=$(CONFIG_MCU)
+ifeq ($(CONFIG_HAVE_LIMITED_CODE_SIZE),y)
+CFLAGS += -Os -fno-tree-switch-conversion
+endif
 
 # Add avr source files
 src-y += avr/main.c avr/timer.c

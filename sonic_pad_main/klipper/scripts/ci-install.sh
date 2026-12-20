@@ -17,7 +17,7 @@ mkdir -p ${BUILD_DIR} ${CACHE_DIR}
 
 echo -e "\n\n=============== Install system dependencies\n\n"
 PKGS="python3-venv python3-dev libffi-dev build-essential"
-PKGS="${PKGS} gcc-avr avr-libc gcc-or1k-elf binutils-or1k-elf"
+PKGS="${PKGS} gcc-avr avr-libc"
 PKGS="${PKGS} libnewlib-arm-none-eabi gcc-arm-none-eabi binutils-arm-none-eabi"
 PKGS="${PKGS} pv libmpfr-dev libgmp-dev libmpc-dev texinfo bison flex"
 sudo apt-get update
@@ -49,6 +49,18 @@ else
 fi
 
 ######################################################################
+# Use the complete OpenRISC toolchain, including target libc headers.
+archive="$CACHE_DIR/or1k-elf-12.0.1-20220210-20220304.tar.xz"
+if [ ! -f "$archive" ]; then
+    curl -fsSL --retry 3 --connect-timeout 15 \
+        'https://github.com/openrisc/or1k-gcc/releases/download/or1k-12.0.1-20220210-20220304/or1k-elf-12.0.1-20220210-20220304.tar.xz' \
+        -o "$archive"
+fi
+echo "07df21560a39625c3e015cfcd8b52b3160cb8a881201e09af24d04f62037d9b6  $archive" | sha256sum -c -
+tar -xJf "$archive" -C "$BUILD_DIR"
+test -x "$BUILD_DIR/or1k-elf/bin/or1k-elf-gcc"
+test -f "$BUILD_DIR/or1k-elf/or1k-elf/include/setjmp.h"
+
 # Create python3 virtualenv environment
 ######################################################################
 
